@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "author": "Laura Martínez",
+        "rating": 5,
+        "text": "La energía que transmite en cada set es increíble. No paré de bailar en toda la noche."
+    },
+    {
+        "id": 2,
+        "author": "Camila Rincón",
+        "rating": 5,
+        "text": "El mejor set crossover que he escuchado en Bogotá. Sabe leer la pista perfectamente."
+    },
+    {
+        "id": 4,
+        "author": "Mateo Gómez",
+        "rating": 4,
+        "text": "Ritual #001 es mi mix favorito para entrenar. Fuerza pura y ritmo constante."
+    }
+]

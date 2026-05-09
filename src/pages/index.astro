@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import initialReviews from '../data/reviews.json';
 ---
 
 <Layout title="Fabian Silva | DJ Crossover">
@@ -211,25 +212,14 @@ import Layout from '../layouts/Layout.astro';
                 </div>
             </div>
 
-            <div class="reviews-grid">
-                <!-- Reseña 1 -->
-                <div class="review-card">
-                    <div class="review-stars">★★★★★</div>
-                    <p class="review-text">"La energía de Fabian en BAUM fue de otro planeta. La transición entre géneros es impecable."</p>
-                    <span class="review-author">— Andrés Valencia</span>
-                </div>
-                <!-- Reseña 2 -->
-                <div class="review-card">
-                    <div class="review-stars">★★★★★</div>
-                    <p class="review-text">"El mejor set crossover que he escuchado en Bogotá. Sabe leer la pista perfectamente."</p>
-                    <span class="review-author">— Camila Rincón</span>
-                </div>
-                <!-- Reseña 3 -->
-                <div class="review-card">
-                    <div class="review-stars">★★★★☆</div>
-                    <p class="review-text">"Ritual #001 es mi mix favorito para entrenar. Fuerza pura y ritmo constante."</p>
-                    <span class="review-author">— Mateo Gómez</span>
-                </div>
+            <div class="reviews-grid" id="reviews-grid">
+                {initialReviews.map((review) => (
+                    <div class="review-card">
+                        <div class="review-stars">{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</div>
+                        <p class="review-text">"{review.text}"</p>
+                        <span class="review-author">— {review.author}</span>
+                    </div>
+                ))}
             </div>
 
             <div class="leave-review">
@@ -269,17 +259,8 @@ import Layout from '../layouts/Layout.astro';
         <div class="modal-content">
             <button class="close-modal-btn magnetic-btn" id="close-modal-btn">✕</button>
             <h2 class="modal-title" id="modal-title">INICIAR<br><span class="text-accent">RITUAL</span></h2>
-            <form class="contact-form" onsubmit="event.preventDefault();">
-                <div class="input-group" id="rating-group" style="display: none; margin-bottom: 2rem;">
-                    <label class="rating-label">CALIFICACIÓN</label>
-                    <div class="star-rating">
-                        <input type="radio" name="rating" id="star5" value="5" /><label for="star5">★</label>
-                        <input type="radio" name="rating" id="star4" value="4" /><label for="star4">★</label>
-                        <input type="radio" name="rating" id="star3" value="3" /><label for="star3">★</label>
-                        <input type="radio" name="rating" id="star2" value="2" /><label for="star2">★</label>
-                        <input type="radio" name="rating" id="star1" value="1" /><label for="star1">★</label>
-                    </div>
-                </div>
+            <form class="contact-form" id="contact-form" onsubmit="event.preventDefault();">
+
                 <div class="input-group">
                     <input type="text" id="name" required placeholder=" " />
                     <label for="name">Nombre / Agencia</label>
@@ -297,6 +278,35 @@ import Layout from '../layouts/Layout.astro';
                     <label for="message">Detalles del Evento</label>
                 </div>
                 <button type="submit" class="submit-btn magnetic-btn">ENVIAR MENSAJE</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Reseñas -->
+    <div class="modal-overlay" id="review-modal">
+        <div class="modal-content">
+            <button class="close-modal-btn magnetic-btn" id="close-review-modal-btn">✕</button>
+            <h2 class="modal-title">DEJA TU<br><span class="text-accent">RESEÑA</span></h2>
+            <form class="contact-form" id="review-form" onsubmit="event.preventDefault();">
+                <div class="input-group" style="margin-bottom: 2rem;">
+                    <label class="rating-label">CALIFICACIÓN</label>
+                    <div class="star-rating">
+                        <input type="radio" name="rating" id="rstar5" value="5" required /><label for="rstar5">★</label>
+                        <input type="radio" name="rating" id="rstar4" value="4" /><label for="rstar4">★</label>
+                        <input type="radio" name="rating" id="rstar3" value="3" /><label for="rstar3">★</label>
+                        <input type="radio" name="rating" id="rstar2" value="2" /><label for="rstar2">★</label>
+                        <input type="radio" name="rating" id="rstar1" value="1" /><label for="rstar1">★</label>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="rname" name="author" required placeholder=" " />
+                    <label for="rname">Tu Nombre</label>
+                </div>
+                <div class="input-group">
+                    <textarea id="rmessage" name="text" rows="4" required placeholder=" "></textarea>
+                    <label for="rmessage">Tu Comentario</label>
+                </div>
+                <button type="submit" class="submit-btn magnetic-btn">PUBLICAR RESEÑA</button>
             </form>
         </div>
     </div>
@@ -1283,7 +1293,7 @@ import Layout from '../layouts/Layout.astro';
         initScrollAnimations();
         initGalleryAnimations();
         initListAnimations();
-        initModal();
+        initModals();
         initNavReplay();
         initAudio();
         initMobileMenu();
@@ -1767,42 +1777,92 @@ import Layout from '../layouts/Layout.astro';
     }
 
     // ========================================
-    // MODAL LOGIC
+    // MODALS LOGIC
     // ========================================
-    function initModal() {
-        const openBtn = document.getElementById('open-modal-btn');
-        const openReviewBtn = document.getElementById('open-review-modal');
-        const closeBtn = document.getElementById('close-modal-btn');
-        const modal = document.getElementById('contact-modal');
-        const modalTitle = document.getElementById('modal-title');
-        const ratingGroup = document.getElementById('rating-group');
+    function initModals() {
+        // Contact Modal
+        const contactOpen = document.getElementById('open-modal-btn');
+        const contactClose = document.getElementById('close-modal-btn');
+        const contactModal = document.getElementById('contact-modal');
+        
+        if (contactOpen && contactClose && contactModal) {
+            contactOpen.addEventListener('click', () => {
+                contactModal.classList.add('active');
+                gsap.fromTo('#contact-modal .modal-content', { scale: 0.95 }, { scale: 1, duration: 0.5, ease: 'back.out(1.5)', delay: 0.1 });
+            });
+            contactClose.addEventListener('click', () => contactModal.classList.remove('active'));
+            contactModal.addEventListener('click', (e) => {
+                if (e.target === contactModal) contactModal.classList.remove('active');
+            });
+        }
 
-        if(!closeBtn || !modal) return;
+        // Review Modal
+        const reviewOpen = document.getElementById('open-review-modal');
+        const reviewClose = document.getElementById('close-review-modal-btn');
+        const reviewModal = document.getElementById('review-modal');
+        const reviewForm = document.getElementById('review-form') as HTMLFormElement;
+        const reviewsGrid = document.getElementById('reviews-grid');
 
-        const openModal = (isReview = false) => {
-            if (isReview && modalTitle && ratingGroup) {
-                modalTitle.innerHTML = 'DEJA TU<br><span class="text-accent">RESEÑA</span>';
-                ratingGroup.style.display = 'block';
-            } else if (modalTitle && ratingGroup) {
-                modalTitle.innerHTML = 'INICIAR<br><span class="text-accent">RITUAL</span>';
-                ratingGroup.style.display = 'none';
-            }
-            modal.classList.add('active');
-            gsap.fromTo('.modal-content', { scale: 0.95 }, { scale: 1, duration: 0.5, ease: 'back.out(1.5)', delay: 0.1 });
-        };
+        if (reviewOpen && reviewClose && reviewModal) {
+            reviewOpen.addEventListener('click', () => {
+                reviewModal.classList.add('active');
+                gsap.fromTo('#review-modal .modal-content', { scale: 0.95 }, { scale: 1, duration: 0.5, ease: 'back.out(1.5)', delay: 0.1 });
+            });
+            reviewClose.addEventListener('click', () => reviewModal.classList.remove('active'));
+            reviewModal.addEventListener('click', (e) => {
+                if (e.target === reviewModal) reviewModal.classList.remove('active');
+            });
+        }
 
-        if (openBtn) openBtn.addEventListener('click', () => openModal(false));
-        if (openReviewBtn) openReviewBtn.addEventListener('click', () => openModal(true));
+        if (reviewForm && reviewsGrid) {
+            reviewForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formData = new FormData(reviewForm);
+                const rating = parseInt(formData.get('rating') as string);
+                const author = formData.get('author') as string;
+                const text = formData.get('text') as string;
 
-        closeBtn.addEventListener('click', () => {
-            modal.classList.remove('active');
-        });
+                // Crear nueva card dinámicamente
+                const newCard = document.createElement('div');
+                newCard.className = 'review-card';
+                newCard.innerHTML = `
+                    <div class="review-stars">${'★'.repeat(rating)}${'☆'.repeat(5 - rating)}</div>
+                    <p class="review-text">"${text}"</p>
+                    <span class="review-author">— ${author}</span>
+                `;
 
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                modal.classList.remove('active');
-            }
-        });
+                // Añadir al inicio del grid con animación
+                reviewsGrid.prepend(newCard);
+                gsap.from(newCard, { 
+                    opacity: 0, 
+                    y: 30, 
+                    duration: 0.8, 
+                    ease: 'expo.out' 
+                });
+
+                // Simular persistencia en localStorage para demo
+                const localReviews = JSON.parse(localStorage.getItem('dj_reviews') || '[]');
+                localReviews.push({ rating, author, text });
+                localStorage.setItem('dj_reviews', JSON.stringify(localReviews));
+
+                // Cerrar modal y resetear
+                reviewModal.classList.remove('active');
+                reviewForm.reset();
+            });
+
+            // Cargar reseñas guardadas localmente al iniciar
+            const saved = JSON.parse(localStorage.getItem('dj_reviews') || '[]');
+            saved.forEach((r: any) => {
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML = `
+                    <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+                    <p class="review-text">"${r.text}"</p>
+                    <span class="review-author">— ${r.author}</span>
+                `;
+                reviewsGrid.prepend(card);
+            });
+        }
     }
 
     // ========================================
