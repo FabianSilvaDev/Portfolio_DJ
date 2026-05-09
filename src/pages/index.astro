@@ -91,7 +91,7 @@ import Layout from '../layouts/Layout.astro';
 
     <!-- Galería Parallax Asimétrico -->
     <section id="gallery" class="parallax-gallery section-padding">
-        <div class="gallery-header" style="text-align: center; margin-bottom: 8rem;">
+        <div class="gallery-header">
             <div class="text-reveal-wrapper">
                 <h2 class="massive-title outline">GALERÍA</h2>
             </div>
@@ -100,31 +100,41 @@ import Layout from '../layouts/Layout.astro';
             </div>
         </div>
         
-        <div class="gallery-grid">
-            <!-- Columna Izquierda (Sube más rápido) -->
-            <div class="gallery-col col-fast">
-                <div class="gallery-item">
-                    <div class="gallery-img-mask">
-                        <img src="/profile.png" alt="Fabian Silva Perfil">
-                    </div>
-                </div>
-                <div class="gallery-item" style="margin-top: 5rem;">
-                    <div class="gallery-img-mask">
-                        <img src="/gallery1.png" alt="Live Set">
-                    </div>
-                </div>
+        <div class="gallery-slider-container">
+            <div class="gallery-nav mobile-only">
+                <button class="gallery-arrow prev" id="gallery-prev" aria-label="Anterior">
+                    <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                </button>
+                <button class="gallery-arrow next" id="gallery-next" aria-label="Siguiente">
+                    <svg viewBox="0 0 24 24"><path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z"/></svg>
+                </button>
             </div>
-            
-            <!-- Columna Derecha (Sube más lento) -->
-            <div class="gallery-col col-slow" style="margin-top: 15vh;">
-                <div class="gallery-item">
-                    <div class="gallery-img-mask">
-                        <img src="/gallery2.png" alt="Stage">
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Columna Izquierda (Sube más rápido) -->
+                <div class="gallery-col col-fast">
+                    <div class="gallery-item">
+                        <div class="gallery-img-mask">
+                            <img src="/profile.png" alt="Fabian Silva Perfil">
+                        </div>
+                    </div>
+                    <div class="gallery-item" style="margin-top: 5rem;">
+                        <div class="gallery-img-mask">
+                            <img src="/gallery1.png" alt="Live Set">
+                        </div>
                     </div>
                 </div>
-                <div class="gallery-item" style="margin-top: 5rem;">
-                    <div class="gallery-img-mask">
-                        <img src="/gallery1.png" alt="Party">
+                
+                <!-- Columna Derecha (Sube más lento) -->
+                <div class="gallery-col col-slow" style="margin-top: 15vh;">
+                    <div class="gallery-item">
+                        <div class="gallery-img-mask">
+                            <img src="/gallery2.png" alt="Stage">
+                        </div>
+                    </div>
+                    <div class="gallery-item" style="margin-top: 5rem;">
+                        <div class="gallery-img-mask">
+                            <img src="/gallery1.png" alt="Party">
+                        </div>
                     </div>
                 </div>
             </div>
@@ -434,11 +444,18 @@ import Layout from '../layouts/Layout.astro';
         color: var(--accent-red);
     }
 
+    .mobile-only { display: none; }
+
     /* ========================================
        PARALLAX GALLERY (REPLACES HORIZONTAL)
        ======================================== */
     .parallax-gallery {
         background-color: #020202;
+    }
+
+    .gallery-header {
+        text-align: center;
+        margin-bottom: 8rem;
     }
 
     .massive-title {
@@ -1116,35 +1133,84 @@ import Layout from '../layouts/Layout.astro';
         .section-title { font-size: clamp(3rem, 14vw, 6rem); }
         .about-text { font-size: 1rem; }
 
-        /* Gallery: scroll horizontal en mobile */
-        .parallax-gallery { overflow: hidden; }
+        .gallery-header {
+            text-align: left;
+            margin-bottom: 3rem;
+        }
+
+        /* Gallery: scroll horizontal independiente en mobile */
+        .parallax-gallery { overflow: visible; }
+        .gallery-slider-container {
+            position: relative;
+            width: 100vw;
+            margin-left: -6vw; /* Compensa el padding de section-padding */
+        }
         .gallery-grid {
             display: flex;
             flex-direction: row;
-            gap: 4vw;
+            gap: 5vw;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-            padding: 0 6vw 2rem;
-            scrollbar-width: none;
+            padding: 0 8vw 2rem;
+            scrollbar-width: none; /* Firefox */
+            scroll-behavior: smooth;
         }
         .gallery-grid::-webkit-scrollbar { display: none; }
+        
         .gallery-col {
             display: flex;
             flex-direction: row;
-            gap: 4vw;
+            gap: 5vw;
             flex-shrink: 0;
         }
         .gallery-col.col-slow { margin-top: 0 !important; }
         .gallery-item {
             flex-shrink: 0;
-            width: 70vw;
+            width: 80vw;
             margin-top: 0 !important;
             scroll-snap-align: center;
         }
 
+        .gallery-nav {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-right: 8vw;
+        }
+
+        .gallery-arrow {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        .gallery-arrow svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .gallery-arrow:active {
+            background: var(--accent-red);
+            border-color: var(--accent-red);
+            transform: scale(0.9);
+        }
+
+        /* Ocultar en desktop */
+        .mobile-only { display: flex; }
+
+
         /* Gallery titles */
-        .massive-title { font-size: clamp(3rem, 14vw, 8rem); }
+        .massive-title { font-size: clamp(2.2rem, 10vw, 4.5rem); }
 
         /* Reviews */
         .reviews-grid {
@@ -1221,47 +1287,32 @@ import Layout from '../layouts/Layout.astro';
         initNavReplay();
         initAudio();
         initMobileMenu();
-        initMobileGalleryScroll();
+        initMobileGalleryArrows();
     });
 
     // ========================================
     // MOBILE GALLERY HORIZONTAL SCROLL TRIGGER
     // ========================================
-    function initMobileGalleryScroll() {
+    // ========================================
+    // MOBILE GALLERY ARROWS & NATIVE SCROLL
+    // ========================================
+    function initMobileGalleryArrows() {
         if (window.innerWidth > 768) return;
 
-        const gallerySection = document.getElementById('gallery');
-        const galleryGrid = document.querySelector('.gallery-grid') as HTMLElement;
-        const galleryItems = galleryGrid ? galleryGrid.querySelectorAll('.gallery-item') : [];
-        if (!gallerySection || !galleryGrid || galleryItems.length === 0) return;
+        const grid = document.getElementById('gallery-grid');
+        const prevBtn = document.getElementById('gallery-prev');
+        const nextBtn = document.getElementById('gallery-next');
 
-        // GSAP controla el scrollLeft
-        galleryGrid.style.overflowX = 'hidden';
+        if (!grid || !prevBtn || !nextBtn) return;
 
-        const numItems = galleryItems.length;
-        const totalScroll = galleryGrid.scrollWidth - galleryGrid.clientWidth;
+        const scrollAmount = window.innerWidth * 0.8;
 
-        ScrollTrigger.create({
-            trigger: gallerySection,
-            start: 'top top',
-            end: () => `+=${totalScroll * 1.5}`,
-            pin: true,
-            anticipatePin: 1,
-            scrub: 2,
-            snap: {
-                snapTo: 1 / (numItems - 1),
-                duration: { min: 0.4, max: 0.8 },
-                delay: 0.05,
-                ease: 'power2.inOut'
-            },
-            onUpdate: (self) => {
-                gsap.to(galleryGrid, {
-                    scrollLeft: self.progress * totalScroll,
-                    duration: 0.6,
-                    ease: 'power2.out',
-                    overwrite: 'auto'
-                });
-            }
+        nextBtn.addEventListener('click', () => {
+            grid.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            grid.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
         });
     }
 
