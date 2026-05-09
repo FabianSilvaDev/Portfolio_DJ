@@ -1,0 +1,27 @@
+---
+const galleryItems = [
+  { src: "/dj-hero.jpg", alt: "DJ Performance", label: "Live", title: "THE VOID CLUB", size: "large" },
+  { src: "/dj-session.jpg", alt: "Studio Session", label: "Studio", title: "RECORDING", size: "normal" },
+  { src: "/dj-portrait.jpg", alt: "DJ Portrait", label: "Portrait", title: "VOIDWALKER", size: "normal" },
+  { src: "/dj-session.jpg", alt: "Live Set", label: "Event", title: "NIGHT SESSION", size: "wide" }
+];
+---
+
+<section class="gallery" id="galeria">
+  <div class="section-header">
+    <p class="section-label">[ Visual Archive ]</p>
+    <h2 class="section-title">Gallery</h2>
+  </div>
+  <div class="gallery-grid">
+    {galleryItems.map((item) => (
+      <div class={`gallery-item ${item.size}`}>
+        <img src={item.src} alt={item.alt}>
+        <div class="gallery-item-overlay"></div>
+        <div class="gallery-item-info">
+          <p class="gallery-item-label">{item.label}</p>
+          <h3 class="gallery-item-title">{item.title}</h3>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

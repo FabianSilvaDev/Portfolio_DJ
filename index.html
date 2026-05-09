@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOIDWALKER | Selected Work</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <h2 class="preloader-text">VOIDWALKER</h2>
+            <div class="preloader-progress"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo">
+            <a href="#" class="logo-text magnetic-btn">© VOIDWALKER</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#work" class="nav-link magnetic-btn">Work</a></li>
+            <li><a href="#about" class="nav-link magnetic-btn">About</a></li>
+            <li><a href="#contact" class="nav-link magnetic-btn">Contact</a></li>
+        </ul>
+        <div class="nav-hamburger">
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="hero-title-wrapper">
+                <h1 class="hero-title">SELECTED</h1>
+            </div>
+            <div class="hero-title-wrapper flex-end">
+                <h1 class="hero-title">WORK</h1>
+            </div>
+            <div class="hero-footer">
+                <p class="hero-subtitle">Industrial Techno & Dark Arts</p>
+                <p class="hero-year">2024 - 2026</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section (Interactive List) -->
+    <section class="work" id="work">
+        <div class="work-header">
+            <p>A curated selection of sonic experiences</p>
+            <p>Scroll to explore</p>
+        </div>
+        
+        <div class="work-list" id="work-list">
+            <!-- Work Item 1 -->
+            <div class="work-item" data-index="0">
+                <div class="work-item-content">
+                    <h2 class="work-item-title">RITUAL #001</h2>
+                    <div class="work-item-details">
+                        <span>Industrial Techno Set</span>
+                        <span>01:23:45</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Work Item 2 -->
+            <div class="work-item" data-index="1">
+                <div class="work-item-content">
+                    <h2 class="work-item-title">VOID SESSIONS</h2>
+                    <div class="work-item-details">
+                        <span>Dark Ambient</span>
+                        <span>00:58:30</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Work Item 3 -->
+            <div class="work-item" data-index="2">
+                <div class="work-item-content">
+                    <h2 class="work-item-title">LIVE @ THE CRYPT</h2>
+                    <div class="work-item-details">
+                        <span>Live Performance</span>
+                        <span>02:15:00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Work Item 4 -->
+            <div class="work-item" data-index="3">
+                <div class="work-item-content">
+                    <h2 class="work-item-title">NIGHT RITUALS</h2>
+                    <div class="work-item-details">
+                        <span>Studio Session</span>
+                        <span>01:10:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Images Container -->
+    <div class="work-images-container" id="work-images">
+        <div class="work-image" data-index="0">
+            <img src="ChatGPT Image 27 abr 2026, 04_05_17 p.m..png" alt="RITUAL #001">
+        </div>
+        <div class="work-image" data-index="1">
+            <img src="ChatGPT Image 27 abr 2026, 05_07_50 p.m..png" alt="VOID SESSIONS">
+        </div>
+        <div class="work-image" data-index="2">
+            <img src="ChatGPT Image 9 may 2026, 01_02_38 p.m..png" alt="LIVE @ THE CRYPT">
+        </div>
+        <div class="work-image" data-index="3">
+            <img src="ChatGPT Image 27 abr 2026, 05_07_50 p.m..png" alt="NIGHT RITUALS">
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="contact-title">READY TO START YOUR NEXT RITUAL?</h2>
+        <a href="mailto:void@djportfolio.com" class="big-cta magnetic-btn">
+            <span>GET IN TOUCH</span>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <span>Socials</span>
+                <a href="#" class="magnetic-btn">Instagram</a>
+                <a href="#" class="magnetic-btn">SoundCloud</a>
+                <a href="#" class="magnetic-btn">Spotify</a>
+            </div>
+            <div class="footer-col text-right">
+                <p>© 2026 Voidwalker</p>
+                <p>Designed by AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GSAP Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

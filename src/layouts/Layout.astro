@@ -1,0 +1,408 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const bars = Array.from({ length: 120 }, (_, i) => i + 1);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content="Fabian Silva - DJ Crossover Portfolio" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Minimalist Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content text-reveal">
+            <h2 class="preloader-text">DJ FABIAN<br class="mobile-break"> SILVA</h2>
+        </div>
+        <div class="preloader-progress">
+            <span class="preloader-percent" id="preloader-percent">0%</span>
+            <div class="soundwave-wrapper">
+                <div class="eq-bars red">
+                    {bars.map((i) => <span class="sw-bar" style={`--i:${i}`}></span>)}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <slot />
+    
+    <!-- Fade Overlay -->
+    <div class="bottom-fade"></div>
+
+    <!-- Background Audio -->
+    <audio id="bg-audio" src="/audio.mp3" loop preload="auto"></audio>
+    <button id="audio-toggle" class="audio-toggle magnetic-btn">MUTE</button>
+  </body>
+</html>
+
+<style is:global>
+  /* ========================================
+     FABIAN SILVA - Minimalist Design
+     Inspired by Grilled Pixels
+     ======================================== */
+
+  :root {
+      --bg-color: #050505;
+      --text-primary: #ffffff;
+      --text-secondary: #888888;
+      --accent-red: #ff1a1a; /* Vibrant Red from jacket */
+      
+      --font-display: 'Archivo Black', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      
+      --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+  }
+
+  html {
+      background-color: var(--bg-color);
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE/Edge */
+  }
+
+  html::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+  }
+
+  body {
+      font-family: var(--font-body);
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      cursor: none; /* Hide default cursor */
+  }
+
+  a, button {
+      text-decoration: none;
+      color: inherit;
+      cursor: none;
+  }
+
+  ul {
+      list-style: none;
+  }
+
+  img {
+      max-width: 100%;
+      display: block;
+  }
+
+  /* ========================================
+     CUSTOM CURSOR DYNAMIC
+     ======================================== */
+  .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      background-color: var(--text-primary);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 999999;
+      transform: translate(-50%, -50%);
+      transition: background-color 0.3s ease;
+  }
+
+  .cursor-follower {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 999998;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s var(--ease-out-expo), height 0.4s var(--ease-out-expo), border-color 0.4s ease, background-color 0.4s ease;
+  }
+
+  .cursor-follower.active {
+      width: 60px;
+      height: 60px;
+      border-color: var(--accent-red);
+      background-color: rgba(255, 26, 26, 0.05); /* Slight red tint */
+  }
+
+  @media (max-width: 768px) {
+      body, a, button { cursor: auto; }
+      .cursor, .cursor-follower { display: none; }
+      
+      /* Preloader más compacto en móvil */
+      .preloader-text { font-size: clamp(2rem, 11vw, 3rem); white-space: normal; text-align: center; }
+      .mobile-break { display: block; }
+      .preloader-content { text-align: center; width: 100%; }
+      .preloader-percent { font-size: 1.2rem; }
+      
+      /* Preloader progress centrado y dentro del viewport */
+      .preloader-progress {
+          bottom: 10vh;
+          gap: 1rem;
+          padding: 0;
+          width: 100%;
+          align-items: center;
+      }
+
+      /* Onda de sonido adaptada al ancho móvil sin desbordamiento */
+      .soundwave-wrapper {
+          width: 100%;
+          max-width: 100vw;
+          overflow: hidden;
+          padding: 0 4vw;
+          box-sizing: border-box;
+      }
+
+      /* Nav: ocultar links en móvil muy pequeño */
+      .nav-links { gap: 1rem; }
+      .nav-link { font-size: 0.7rem; letter-spacing: 0.05em; }
+  }
+
+  /* ========================================
+     PRELOADER
+     ======================================== */
+  .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: var(--bg-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9000;
+  }
+
+  .preloader-content {
+      overflow: hidden;
+      text-align: center;
+  }
+
+  /* Solo visible en mobile */
+  .mobile-break { display: none; }
+
+
+  .preloader-text {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 10vw, 10rem);
+      letter-spacing: 0.02em;
+      transform: translateY(100%);
+      color: var(--text-primary);
+      white-space: nowrap;
+  }
+
+  .preloader-progress {
+      position: absolute;
+      bottom: 12vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      opacity: 0;
+  }
+
+  .preloader-percent {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.1em;
+  }
+
+  .soundwave-wrapper {
+      position: relative;
+      width: 90vw;
+      max-width: 90vw;
+      height: 30px;
+      overflow: hidden;
+  }
+
+  .eq-bars {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 100%;
+  }
+
+  .sw-bar {
+      width: 3px;
+      min-width: 3px;
+      flex-shrink: 0;
+      flex-grow: 0;
+      margin: 0 1px;
+      height: 5px;
+      background-color: var(--accent-red);
+      border-radius: 4px;
+      animation: wave-bounce 1.5s infinite ease-in-out;
+      animation-delay: calc(var(--i) * 0.03s);
+  }
+
+  @keyframes wave-bounce {
+      0%, 100% { height: 3px; }
+      50% { height: 25px; }
+  }
+
+  .eq-bars-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      overflow: hidden;
+  }
+
+  /* ========================================
+     AUDIO TOGGLE
+     ======================================== */
+  .audio-toggle {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 10000;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-primary);
+      padding: 0.8rem 1.5rem;
+      border-radius: 30px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      backdrop-filter: blur(5px);
+      cursor: none;
+      transition: background 0.3s ease, border-color 0.3s ease;
+  }
+  
+  .audio-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--accent-red);
+  }
+
+  /* ========================================
+     GLOBAL UTILITIES & AIRY SPACING
+     ======================================== */
+  .section-padding {
+      padding: 15vw 5vw;
+  }
+
+  .text-reveal-wrapper {
+      overflow: hidden;
+      display: inline-block;
+  }
+
+  .text-reveal-wrapper > * {
+      transform: translateY(110%);
+      display: inline-block;
+      will-change: transform;
+  }
+
+  /* Navigation */
+  .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 2.5rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      mix-blend-mode: difference;
+  }
+
+  .nav-logo a {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+      display: flex;
+      gap: 4rem;
+  }
+
+  .nav-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      position: relative;
+      overflow: hidden;
+  }
+
+  .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent-red);
+      transform: translateX(-101%);
+      transition: transform 0.4s var(--ease-out-expo);
+  }
+
+  .nav-link:hover::after {
+      transform: translateX(0);
+  }
+
+  /* ========================================
+     BOTTOM FADE OVERLAY
+     ======================================== */
+  .bottom-fade {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 25vh;
+      background: linear-gradient(to bottom, transparent, rgba(40, 40, 40, 0.5));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent, black 80%);
+      mask-image: linear-gradient(to bottom, transparent, black 80%);
+      pointer-events: none;
+      z-index: 8000;
+      transition: opacity 0.4s ease;
+  }
+
+  .bottom-fade.hidden {
+      opacity: 0;
+      pointer-events: none;
+  }
+</style>
+
+<script>
+  const fade = document.getElementById('bottom-fade') || document.querySelector('.bottom-fade');
+  if (fade) {
+      window.addEventListener('scroll', () => {
+          const nearBottom = (window.innerHeight + window.scrollY) >= document.body.scrollHeight - 80;
+          fade.classList.toggle('hidden', nearBottom);
+      }, { passive: true });
+  }
+</script>

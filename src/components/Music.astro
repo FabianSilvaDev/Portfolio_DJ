@@ -1,0 +1,31 @@
+---
+const mixes = [
+  { title: "VOID SESSION 001", description: "Industrial Techno Set", duration: "01:23:45", image: "/dj-hero.jpg" },
+  { title: "DARK AMBIENT", description: "Ambient / Ethereal", duration: "00:58:30", image: "/dj-session.jpg" },
+  { title: "LIVE @ THE VOID", description: "Club Recording", duration: "02:15:00", image: "/dj-portrait.jpg" }
+];
+---
+
+<section class="music" id="musica">
+  <div class="section-header">
+    <p class="section-label">[ Latest Releases ]</p>
+    <h2 class="section-title">Music</h2>
+  </div>
+  <div class="music-grid">
+    {mixes.map((mix, index) => (
+      <div class="mix-card" data-audio={`mix${index + 1}`}>
+        <div class="mix-card-image">
+          <img src={mix.image} alt={mix.title}>
+        </div>
+        <div class="mix-card-content">
+          <div class="mix-card-header">
+            <span class="mix-card-number">#{index + 1}</span>
+            <span class="mix-card-duration">{mix.duration}</span>
+          </div>
+          <h3 class="mix-card-title">{mix.title}</h3>
+          <p class="mix-card-meta">{mix.description}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
